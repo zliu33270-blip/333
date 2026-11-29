@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LIUZHIRUI · 포트폴리오 (가상 학생 실습)</title>
+<meta name="description" content="가상의 대학생 LIUZHIRUI의 포트폴리오입니다. 모든 이력은 수업용으로 만든 가상 설정입니다.">
+<style>
+:root{
+  --cream:#f6efe4; --cream-2:#efe4d2; --paper:#fbf8f2;
+  --green:#1f3d2b; --green-2:#3f6b4a; --moss:#8cab5e; --clay:#c9764a;
+  --ink:#24332a; --muted:#66756b; --line:#dccfb9;
+  --radius:18px; --shadow:0 10px 30px rgba(31,61,43,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--cream);color:var(--ink);
+  font-family:"Pretendard","Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;
+  line-height:1.7;-webkit-text-size-adjust:100%;overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.demo-bar{background:var(--green);color:#e9f0e4;font-size:.78rem;text-align:center;padding:6px 12px;letter-spacing:.02em}
+header.nav{position:sticky;top:0;z-index:20;background:rgba(246,239,228,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700}
+.brand i{width:26px;height:26px;border-radius:50%;background:var(--green-2);display:inline-block}
+.brand small{display:block;font-size:.62rem;color:var(--muted);font-weight:500;letter-spacing:.08em;line-height:1}
+.menu{display:flex;gap:6px;list-style:none;margin:0;padding:0}
+.menu a{display:block;padding:8px 14px;border-radius:999px;text-decoration:none;font-size:.9rem;font-weight:600}
+.menu a:hover,.menu a:focus-visible,.menu a.active{background:var(--green);color:#fff}
+.menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font:inherit;font-weight:600;color:var(--green);cursor:pointer}
+:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+
+.hero{padding:56px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{font-size:.72rem;font-weight:700;letter-spacing:.06em;padding:4px 10px;border-radius:6px;background:#dbe6cf;color:var(--green-2)}
+.chip.alt{background:#ecdcc4;color:#8a5a2e}
+.eyebrow{color:var(--muted);margin:0 0 4px}
+h1{font-size:clamp(2.2rem,6.2vw,3.6rem);line-height:1;margin:0;color:var(--green);letter-spacing:-.03em}
+h1 span{color:var(--moss)}
+.name-ko{letter-spacing:.04em;font-weight:700;margin:6px 0 16px}
+.lead{max-width:34rem;color:#3d4d42}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.tag{border:1px solid var(--line);border-radius:999px;padding:2px 12px;font-size:.78rem;font-weight:600;color:var(--green-2);background:var(--paper)}
+.quick{list-style:none;padding:0;margin:20px 0;border-top:1px solid var(--line)}
+.quick li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+.quick li span{color:var(--green-2);font-weight:700;white-space:nowrap}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 20px;border-radius:999px;font:inherit;font-weight:700;font-size:.9rem;text-decoration:none;border:1px solid var(--green);cursor:pointer}
+.btn.primary{background:var(--green);color:#fff}
+.btn.ghost{background:transparent;color:var(--green)}
+.btn:hover{transform:translateY(-1px)}
+
+.studio{position:relative}
+.scene-motion{will-change:transform;transform-origin:50% 60%}
+.scene-motion svg{width:100%;height:auto;display:block;overflow:visible}
+.bubble{position:absolute;top:2%;right:0;background:#fff;border-radius:6px;padding:8px 14px;box-shadow:var(--shadow);transform:rotate(4deg);font-size:.72rem}
+.bubble b{display:block;font-size:.95rem;color:var(--ink)}
+.studio-cap{text-align:center;font-size:.78rem;color:var(--muted);margin:6px 0 0}
+.motion-ctl{display:flex;justify-content:center;margin-top:8px}
+.motion-ctl button{font:inherit;font-size:.78rem;font-weight:600;border:1px solid var(--line);background:var(--paper);color:var(--green);border-radius:999px;padding:5px 14px;cursor:pointer}
+.meaning{margin:14px auto 0;max-width:30rem;font-size:.84rem;color:var(--muted);text-align:center}
+
+section.block{padding:64px 0}
+.kicker{font-size:.75rem;font-weight:700;letter-spacing:.14em;color:var(--clay);margin:0 0 6px}
+h2{font-size:clamp(1.7rem,4vw,2.5rem);line-height:1.25;margin:0 0 28px;color:var(--green);letter-spacing:-.02em}
+h2 em{font-style:normal;color:var(--green-2)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:0;text-align:left;font:inherit;color:inherit;cursor:pointer;box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;transition:transform .2s}
+.card:hover{transform:translateY(-3px)}
+.thumb{height:130px;display:flex;align-items:center;justify-content:center}
+.thumb svg{width:70%;height:auto}
+.card .body{padding:18px 20px 22px}
+.card small{color:var(--muted);font-weight:700;letter-spacing:.08em;font-size:.68rem}
+.card h3{margin:6px 0 8px;font-size:1.08rem;line-height:1.4;color:var(--green)}
+.card p{margin:0 0 12px;font-size:.88rem;color:#4b5b50}
+.card .more{font-weight:700;font-size:.85rem;color:var(--green-2);border-bottom:1px solid currentColor}
+
+.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.skill{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px}
+.skill h3{margin:0 0 4px;font-size:1.05rem;color:var(--green)}
+.skill p{margin:0 0 10px;font-size:.88rem;color:#4b5b50}
+.meter{height:8px;border-radius:99px;background:var(--cream-2);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--moss);border-radius:99px}
+.meter-label{font-size:.72rem;color:var(--muted);margin-top:4px}
+
+.timeline{list-style:none;margin:0;padding:0 0 0 22px;border-left:2px solid var(--line)}
+.timeline li{position:relative;padding:0 0 26px 18px}
+.timeline li::before{content:"";position:absolute;left:-30px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--moss);border:3px solid var(--cream)}
+.timeline time{font-size:.78rem;font-weight:700;color:var(--clay)}
+.timeline h3{margin:2px 0 4px;font-size:1.05rem;color:var(--green)}
+.timeline p{margin:0;font-size:.9rem;color:#4b5b50}
+
+.contact{background:var(--green);color:#e9f0e4;border-radius:28px;padding:44px 32px;text-align:center}
+.contact h2{color:#fff;margin-bottom:10px}
+.contact p{margin:0 auto 20px;max-width:34rem;color:#cfe0c8}
+.contact .btn{background:var(--cream);color:var(--green);border-color:var(--cream)}
+.notice{font-size:.78rem;color:#b9cdb2;margin-top:18px}
+footer{padding:28px 0 40px;text-align:center;font-size:.8rem;color:var(--muted)}
+
+dialog{border:none;border-radius:24px;padding:0;max-width:560px;width:calc(100% - 32px);background:var(--paper);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(20,35,26,.55)}
+.dlg{padding:30px 30px 26px;position:relative}
+.dlg .close{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:1.1rem;cursor:pointer;color:var(--green)}
+.dlg small{font-weight:700;letter-spacing:.12em;color:var(--muted);font-size:.68rem}
+.dlg h3{margin:4px 40px 14px 0;font-size:1.4rem;color:var(--green);line-height:1.35}
+.dlg h4{margin:14px 0 2px;font-size:.78rem;color:var(--green-2);letter-spacing:.06em}
+.dlg p{margin:0;font-size:.9rem;color:#4b5b50}
+
+@media (max-width:860px){
+  .hero .wrap{grid-template-columns:1fr}
+  .grid3{grid-template-columns:1fr 1fr}
+}
+@media (max-width:600px){
+  .wrap{padding:0 18px}
+  .menu-btn{display:block}
+  .menu{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;background:var(--cream);padding:10px 18px 16px;border-bottom:1px solid var(--line)}
+  .menu.open{display:flex}
+  .grid3,.skills{grid-template-columns:1fr}
+  .hero{padding-top:32px}
+  .dlg{padding:26px 22px 22px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
+</style>
+</head>
+<body>
+
+<div class="demo-bar">CLASSROOM DEMO · 인물·학교·회사·대회·수상은 모두 가상 정보입니다</div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="맨 위로">
+      <i aria-hidden="true"></i>
+      <span>모아빛에너지 <span style="color:var(--muted)">×</span> LIUZHIRUI<small>FICTIONAL COMPANY</small></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">메뉴</button>
+    <ul class="menu" id="menu">
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#journey">Journey</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+<!-- 소개 -->
+<section class="hero" id="about">
+  <div class="wrap">
+    <div>
+      <div class="chips"><span class="chip">DATA &amp; PEOPLE</span><span class="chip alt">A CURIOUS BEGINNING</span></div>
+      <p class="eyebrow">작은 질문에서, 더 나은 선택까지.</p>
+      <h1>LIUZHIRUI<span> ✳</span></h1>
+      <p class="name-ko">가상 학생 · 경영정보학과</p>
+      <p class="lead">데이터 속 패턴을 발견하고, 함께 쓰기 좋은 결과로 정리합니다. 경영학과 데이터를 연결하며 배우는 가상의 대학생입니다. 지원 기업은 가상의 <b>모아빛에너지</b>입니다.</p>
+      <div class="tags"><span class="tag">PYTHON</span><span class="tag">SQL</span><span class="tag">STORYTELLING</span></div>
+      <ul class="quick">
+        <li><b>솔담대학교 경영정보학과</b><span>가상 학교</span></li>
+        <li><b>별숲 데이터 챌린지</b><span>우수상 (가상)</span></li>
+        <li><b>여울데이터랩 인턴</b><span>가상 활동</span></li>
+      </ul>
+      <div class="btns">
+        <a class="btn primary" href="#projects">프로젝트 살펴보기 ↗</a>
+        <a class="btn ghost" href="#journey">활동 기록 보기</a>
+      </div>
+    </div>
+
+    <!-- 작업실 일러스트 -->
+    <div class="studio">
+      <div class="bubble" aria-hidden="true">TODAY'S LITTLE QUESTION<b>“왜 달라졌을까?”</b></div>
+      <div class="scene-motion" id="scene" role="img" aria-label="듀얼 모니터 앞에 앉아 데이터를 살펴보는 둥근 캐릭터의 작업실 일러스트">
+        <svg viewBox="0 0 520 440" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="floor" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#dfe8d2"/><stop offset="1" stop-color="#dfe8d2" stop-opacity="0"/></radialGradient>
+            <linearGradient id="desk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0a674"/><stop offset="1" stop-color="#c98b58"/></linearGradient>
+            <linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6f2e0"/><stop offset="1" stop-color="#cfe5c8"/></linearGradient>
+            <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#1f3d2b" flood-opacity=".18"/></filter>
+          </defs>
+          <ellipse cx="270" cy="385" rx="210" ry="38" fill="url(#floor)"/>
+          <!-- 선반 -->
+          <g filter="url(#soft)">
+            <rect x="40" y="110" width="110" height="9" rx="3" fill="#cdb48d"/>
+            <rect x="40" y="190" width="110" height="9" rx="3" fill="#cdb48d"/>
+            <rect x="52" y="60" width="14" height="50" rx="2" fill="#8cab5e"/>
+            <rect x="68" y="66" width="14" height="44" rx="2" fill="#d98a5f"/>
+            <rect x="84" y="56" width="14" height="54" rx="2" fill="#7fa5b8"/>
+            <rect x="56" y="176" width="70" height="14" rx="3" fill="#d9a46b"/>
+            <rect x="62" y="162" width="60" height="14" rx="3" fill="#a6bd8a"/>
+          </g>
+          <!-- 책상 다리 -->
+          <rect x="150" y="262" width="14" height="120" rx="4" fill="#b87a47"/>
+          <rect x="430" y="262" width="14" height="120" rx="4" fill="#b87a47"/>
+          <!-- 책상 -->
+          <g filter="url(#soft)">
+            <path d="M120 256 L470 256 L500 282 L150 282 Z" fill="url(#desk)"/>
+            <rect x="150" y="282" width="350" height="12" rx="4" fill="#b87a47"/>
+          </g>
+          <!-- 모니터 두 대 -->
+          <g filter="url(#soft)">
+            <rect x="170" y="116" width="130" height="100" rx="8" fill="#23382d"/>
+            <rect x="178" y="124" width="114" height="84" rx="4" fill="url(#scr)"/>
+            <polyline points="188,192 210,166 230,176 258,146 282,150" fill="none" stroke="#4d8a5a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="258" cy="146" r="4" fill="#c9764a"/>
+            <rect x="303" y="124" width="124" height="98" rx="8" fill="#23382d"/>
+            <rect x="311" y="132" width="108" height="82" rx="4" fill="url(#scr)"/>
+            <rect x="325" y="176" width="14" height="30" rx="2" fill="#6f9f63"/>
+            <rect x="346" y="156" width="14" height="50" rx="2" fill="#8cab5e"/>
+            <rect x="367" y="144" width="14" height="62" rx="2" fill="#6f9f63"/>
+            <rect x="388" y="164" width="14" height="42" rx="2" fill="#c9764a"/>
+            <rect x="228" y="216" width="14" height="40" fill="#2f4a3a"/>
+            <rect x="350" y="222" width="14" height="34" fill="#2f4a3a"/>
+          </g>
+          <!-- 식물 -->
+          <g>
+            <path d="M462 200 C440 170 450 130 478 120 C490 150 484 185 462 200 Z" fill="#6f9f63"/>
+            <path d="M462 205 C490 190 512 160 508 130 C482 138 462 170 462 205 Z" fill="#82ae6e"/>
+            <rect x="455" y="212" width="16" height="30" fill="#6f9f63"/>
+            <path d="M440 232 L486 232 L480 262 L446 262 Z" fill="#c4683f"/>
+          </g>
+          <!-- 마우스·키보드·머그컵 -->
+          <rect x="322" y="246" width="56" height="10" rx="3" fill="#f2efe6" stroke="#cbbf9f"/>
+          <ellipse cx="200" cy="254" rx="16" ry="5" fill="#f2efe6"/>
+          <rect x="188" y="238" width="24" height="16" rx="5" fill="#f7f3ea" stroke="#cbbf9f"/>
+          <ellipse cx="200" cy="240" rx="10" ry="3" fill="#8a5a3a"/>
+          <!-- 의자 -->
+          <rect x="262" y="322" width="10" height="46" rx="3" fill="#35503f"/>
+          <path d="M236 372 L298 372 M242 380 L292 380" stroke="#35503f" stroke-width="7" stroke-linecap="round"/>
+          <ellipse cx="267" cy="318" rx="36" ry="12" fill="#8fa588"/>
+          <!-- 캐릭터 -->
+          <g filter="url(#soft)">
+            <ellipse cx="267" cy="282" rx="52" ry="56" fill="#86ad72"/>
+            <ellipse cx="228" cy="272" rx="14" ry="10" fill="#f1c9a5"/>
+            <ellipse cx="308" cy="270" rx="14" ry="10" fill="#f1c9a5"/>
+            <circle cx="267" cy="206" r="44" fill="#f6d3b3"/>
+            <path d="M224 202 C224 160 262 152 292 162 C312 170 314 190 310 202 C296 186 252 184 224 202 Z" fill="#6d4a35"/>
+            <circle cx="252" cy="212" r="3.8" fill="#3a2a22"/>
+            <circle cx="284" cy="212" r="3.8" fill="#3a2a22"/>
+            <ellipse cx="243" cy="224" rx="7" ry="4.5" fill="#f2a9a0" opacity=".7"/>
+            <ellipse cx="293" cy="224" rx="7" ry="4.5" fill="#f2a9a0" opacity=".7"/>
+            <path d="M257 226 Q268 236 279 226" fill="none" stroke="#a5584a" stroke-width="2.6" stroke-linecap="round"/>
+          </g>
+          <g fill="#cfe0c0"><circle cx="82" cy="330" r="5"/><circle cx="500" cy="320" r="4"/></g>
+          <g transform="rotate(-6 100 360)"><rect x="40" y="346" width="120" height="26" rx="13" fill="#eadcc2"/><text x="100" y="363" text-anchor="middle" font-size="11" fill="#6a5a3c" font-family="sans-serif">a little data studio ✦</text></g>
+        </svg>
+      </div>
+      <p class="studio-cap">마우스를 움직이거나 스크롤해 보세요.</p>
+      <div class="motion-ctl"><button type="button" id="motionBtn" aria-pressed="false">움직임 멈춤</button></div>
+      <p class="meaning">두 개의 모니터는 ‘숫자’와 ‘이야기’를, 곁의 식물과 머그컵은 천천히 꾸준히 배우는 태도를 뜻하는 가상의 그림입니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 프로젝트 -->
+<section class="block" id="projects">
+  <div class="wrap">
+    <p class="kicker">01 / SELECTED PROJECTS</p>
+    <h2>질문에서 시작한<br><em>세 가지 실험.</em></h2>
+    <div class="grid3">
+      <button class="card" type="button" data-p="0" aria-haspopup="dialog">
+        <div class="thumb" style="background:#dce6d0"><svg viewBox="0 0 120 70" aria-hidden="true"><rect x="8" y="8" width="104" height="54" rx="8" fill="#fbf8f2"/><polyline points="20,50 42,34 62,40 90,18" fill="none" stroke="#4d8a5a" stroke-width="3" stroke-linecap="round"/><circle cx="90" cy="18" r="4" fill="#c9764a"/></svg></div>
+        <div class="body"><small>01 / ENERGY · 가상 챌린지</small><h3>내일의 전력 사용량을 미리 알 수 있을까요?</h3><p>별숲 캠퍼스 전력 수요 예측 — 날씨·요일·과거 사용량을 비교했습니다.</p><span class="more">자세히 보기 ↗</span></div>
+      </button>
+      <button class="card" type="button" data-p="1" aria-haspopup="dialog">
+        <div class="thumb" style="background:#ecdcc4"><svg viewBox="0 0 120 70" aria-hidden="true"><rect x="12" y="12" width="44" height="14" rx="7" fill="#fbf8f2"/><circle cx="22" cy="19" r="4" fill="#c9764a"/><rect x="64" y="30" width="44" height="14" rx="7" fill="#fbf8f2"/><circle cx="74" cy="37" r="4" fill="#c9764a"/><rect x="20" y="48" width="44" height="14" rx="7" fill="#fbf8f2"/><circle cx="30" cy="55" r="4" fill="#8cab5e"/></svg></div>
+        <div class="body"><small>02 / CUSTOMER · 가상 팀 프로젝트</small><h3>서로 다른 고객에게 같은 제안이 맞을까요?</h3><p>마우솔 상점 고객 탐색 — 구매 패턴으로 고객 유형을 나눠 봤습니다.</p><span class="more">자세히 보기 ↗</span></div>
+      </button>
+      <button class="card" type="button" data-p="2" aria-haspopup="dialog">
+        <div class="thumb" style="background:#d6e3e6"><svg viewBox="0 0 120 70" aria-hidden="true"><rect x="22" y="10" width="76" height="50" rx="8" fill="#fbf8f2"/><rect x="32" y="20" width="40" height="5" rx="2" fill="#a9c1c8"/><rect x="32" y="30" width="30" height="5" rx="2" fill="#a9c1c8"/><circle cx="82" cy="44" r="10" fill="#6f9f63"/><path d="M77 44 l4 4 l7 -8" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="body"><small>03 / OPERATIONS · 가상 인턴 과제</small><h3>매주 반복되는 정리를 조금 더 편하게</h3><p>여울데이터랩 인턴 — 주간 보고용 자료 정리 순서를 표준화했습니다.</p><span class="more">자세히 보기 ↗</span></div>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- 역량 -->
+<section class="block" id="skills" style="background:var(--cream-2)">
+  <div class="wrap">
+    <p class="kicker">02 / SKILLS</p>
+    <h2>도구와 <em>실제 활용 경험.</em></h2>
+    <div class="skills">
+      <div class="skill"><h3>Python</h3><p>pandas로 데이터를 정리하고 간단한 예측 모델의 기준선을 만들어 봤습니다.</p><div class="meter" role="img" aria-label="활용 수준 중간"><i style="width:65%"></i></div><div class="meter-label">수업·프로젝트 활용 (가상)</div></div>
+      <div class="skill"><h3>SQL</h3><p>조건·집계·조인으로 패턴을 정리하고, 결과를 표로 공유했습니다.</p><div class="meter" role="img" aria-label="활용 수준 중간"><i style="width:60%"></i></div><div class="meter-label">수업·인턴 활용 (가상)</div></div>
+      <div class="skill"><h3>데이터 시각화</h3><p>차트 한 장에 하나의 메시지만 담도록 구성하는 연습을 했습니다.</p><div class="meter" role="img" aria-label="활용 수준 중간"><i style="width:70%"></i></div><div class="meter-label">발표 자료 활용 (가상)</div></div>
+      <div class="skill"><h3>Storytelling</h3><p>문제 → 방법 → 결과 순서로 비전공자에게도 설명하는 방식을 익혔습니다.</p><div class="meter" role="img" aria-label="활용 수준 중간"><i style="width:75%"></i></div><div class="meter-label">스터디·발표 활용 (가상)</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 활동 -->
+<section class="block" id="journey">
+  <div class="wrap">
+    <p class="kicker">03 / JOURNEY</p>
+    <h2>배운 점을 남긴 <em>활동 기록.</em></h2>
+    <ol class="timeline">
+      <li><time>가상 · 3학년</time><h3>별숲 데이터 챌린지 — 우수상</h3><p>전력 수요 예측 과제에 참여했습니다. 시간 순서를 지킨 검증의 중요성을 배웠습니다.</p></li>
+      <li><time>가상 · 방학 인턴</time><h3>여울데이터랩 인턴</h3><p>반복 업무의 정리 순서를 문서로 남기며 팀의 공유 방식을 배웠습니다.</p></li>
+      <li><time>가상 · 학기 중</time><h3>도담 스터디</h3><p>매주 하나의 질문을 정해 데이터로 확인하고 서로 설명하는 학습 모임입니다.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 연락 -->
+<section class="block" id="contact" style="padding-top:20px">
+  <div class="wrap">
+    <div class="contact">
+      <p class="kicker" style="color:#e9b98f">FOR MOABIT · 모아빛에너지</p>
+      <h2>함께 이야기 나눠요.</h2>
+      <p>공개 가능한 채널만 안내합니다. 아래 주소는 수업용 예시입니다.</p>
+      <a class="btn" href="mailto:liuzhirui@example.com">liuzhirui@example.com (예시)</a>
+      <div class="notice">※ 이 페이지의 모든 이력(학교·회사·대회·수상)은 실습용 가상 설정입니다.</div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>© 가상 학생 LIUZHIRUI · 경영정보론 실습용 예시 페이지</footer>
+
+<dialog id="dlg" aria-labelledby="dlgTitle">
+  <div class="dlg">
+    <button class="close" type="button" id="dlgClose" aria-label="닫기">✕</button>
+    <small id="dlgKicker">FICTIONAL PROJECT</small>
+    <h3 id="dlgTitle"></h3>
+    <div id="dlgBody"></div>
+  </div>
+</dialog>
+
+<script>
+(function(){
+  /* ---------- 프로젝트 자세히 보기 ---------- */
+  var DATA=[
+    {t:"별숲 캠퍼스 전력 수요 예측",
+     s:[["문제","내일의 캠퍼스 전력 사용량을 가늠해 운영 계획에 도움을 줄 수 있을까? 예시 데이터로 구성한 가상 대회입니다."],
+        ["내 역할","자료 정리와 시간 기준 검증 설계를 맡았다는 가상 설정입니다."],
+        ["방법","날씨·요일·과거 사용량을 비교하고, 시간 순서를 지킨 학습·검증 구간을 구성했습니다."],
+        ["결과와 배움","별숲 데이터 챌린지 우수상이라는 가상 수상 예시입니다. 실제 성능 수치는 제시하지 않으며, 미래 데이터가 학습에 섞이지 않도록 확인하는 중요성을 보여줍니다."]]},
+    {t:"마우솔 상점 고객 탐색 프로젝트",
+     s:[["문제","모든 고객에게 같은 제안을 보내는 것이 맞을까? 가상의 상점 데이터를 사용한 팀 프로젝트입니다."],
+        ["내 역할","구매 데이터 정리와 고객 유형 해석, 발표 자료 구성을 맡았다는 가상 설정입니다."],
+        ["방법","구매 빈도·금액·최근성을 기준으로 고객을 몇 가지 유형으로 나눠 비교했습니다."],
+        ["결과와 배움","유형마다 어울리는 제안이 다를 수 있다는 가설을 세웠습니다. 실제 성과 수치는 없으며, 가설과 사실을 구분해 말하는 연습이 되었습니다."]]},
+    {t:"매주 반복되는 정리를 조금 더 편하게",
+     s:[["문제","매주 같은 순서로 반복하는 보고용 자료 정리를 줄일 수 있을까? 가상의 인턴 과제입니다."],
+        ["내 역할","작업 순서를 적고 SQL 조회문과 점검표로 묶는 일을 맡았다는 가상 설정입니다."],
+        ["방법","반복 단계를 나열하고, 사람이 확인할 부분과 자동화할 부분을 나눴습니다."],
+        ["결과와 배움","팀원이 따라 할 수 있는 문서가 되었다는 가상 예시입니다. 좋은 정리는 나만 아는 요령이 아니라 공유 가능한 순서라는 점을 배웠습니다."]]}
+  ];
+  var dlg=document.getElementById("dlg"), last=null;
+  function esc(s){return s.replace(/[&<>]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
+  document.querySelectorAll(".card").forEach(function(b){
+    b.addEventListener("click",function(){
+      var d=DATA[+b.dataset.p]; last=b;
+      document.getElementById("dlgTitle").textContent=d.t;
+      document.getElementById("dlgBody").innerHTML=d.s.map(function(x){return "<h4>"+esc(x[0])+"</h4><p>"+esc(x[1])+"</p>"}).join("");
+      if(dlg.showModal){dlg.showModal()}else{dlg.setAttribute("open","")}
+    });
+  });
+  function closeDlg(){ if(dlg.close){dlg.close()}else{dlg.removeAttribute("open")} if(last){last.focus()} }
+  document.getElementById("dlgClose").addEventListener("click",closeDlg);
+  dlg.addEventListener("click",function(e){ if(e.target===dlg) closeDlg(); });
+
+  /* ---------- 모바일 메뉴 ---------- */
+  var menu=document.getElementById("menu"), mbtn=document.getElementById("menuBtn");
+  mbtn.addEventListener("click",function(){
+    var o=menu.classList.toggle("open"); mbtn.setAttribute("aria-expanded",o?"true":"false");
+  });
+  menu.addEventListener("click",function(e){
+    if(e.target.tagName==="A"){menu.classList.remove("open");mbtn.setAttribute("aria-expanded","false")}
+  });
+  var links=[].slice.call(menu.querySelectorAll("a"));
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(en){ if(en.isIntersecting){ links.forEach(function(a){ a.classList.toggle("active",a.getAttribute("href")==="#"+en.target.id) }) } });
+    },{rootMargin:"-45% 0px -50% 0px"});
+    ["about","projects","skills","journey","contact"].forEach(function(id){var el=document.getElementById(id); if(el) io.observe(el)});
+  }
+
+  /* ---------- 작업실 움직임 ---------- */
+  var scene=document.getElementById("scene"), btn=document.getElementById("motionBtn");
+  var CFG={floatPx:5, period:7, maxTilt:4, maxShift:6, scrollMax:20};   /* ← 값만 바꾸면 움직임 크기가 달라집니다 */
+  var reduce=window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)");
+  var touch=window.matchMedia && matchMedia("(hover: none), (pointer: coarse)");
+  var paused=!!(reduce && reduce.matches), hidden=document.hidden;
+  var mx=0,my=0,cx=0,cy=0,raf=null,t0=null,elapsed=0,lastT=null;
+
+  function label(){ btn.textContent=paused?"움직임 켜기":"움직임 멈춤"; btn.setAttribute("aria-pressed",paused?"true":"false"); }
+  function reset(){ scene.style.transform="none"; }
+  function scrollOffset(){
+    var h=Math.max(1,window.innerHeight);
+    return -Math.min(CFG.scrollMax, (window.scrollY/h)*CFG.scrollMax);
+  }
+  function frame(now){
+    if(lastT===null) lastT=now;
+    elapsed+=(now-lastT)/1000; lastT=now;
+    cx+=(mx-cx)*0.08; cy+=(my-cy)*0.08;
+    var fl=Math.sin(elapsed/CFG.period*Math.PI*2)*CFG.floatPx;
+    var y=fl+scrollOffset();
+    var tx=cx*CFG.maxShift, rot=cx*CFG.maxTilt, rx=-cy*CFG.maxTilt*0.5;
+    scene.style.transform="translate3d("+tx.toFixed(2)+"px,"+y.toFixed(2)+"px,0) perspective(900px) rotateX("+rx.toFixed(2)+"deg) rotateZ("+rot.toFixed(2)+"deg)";
+    raf=requestAnimationFrame(frame);
+  }
+  function start(){ if(raf||paused||hidden) return; lastT=null; raf=requestAnimationFrame(frame); }
+  function stop(){ if(raf){cancelAnimationFrame(raf);raf=null} }
+  function sync(){ if(paused||hidden){stop(); if(paused) reset();} else start(); }
+
+  window.addEventListener("pointermove",function(e){
+    if(touch && touch.matches) return;           /* 터치 환경에서는 마우스 추적 끔 */
+    if(e.pointerType && e.pointerType!=="mouse") return;
+    mx=Math.max(-1,Math.min(1,(e.clientX/window.innerWidth-0.5)*2));
+    my=Math.max(-1,Math.min(1,(e.clientY/window.innerHeight-0.5)*2));
+  },{passive:true});
+  btn.addEventListener("click",function(){ paused=!paused; label(); sync(); });
+  document.addEventListener("visibilitychange",function(){ hidden=document.hidden; sync(); });
+  if(reduce && reduce.addEventListener){ reduce.addEventListener("change",function(){ paused=reduce.matches; label(); sync(); }); }
+  label(); sync();
+})();
+</script>
+</body>
+</html>
